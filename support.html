@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Recurring &amp; Scheduled Work Items for Jira</title>
+<meta name="description" content="Recurring &amp; Scheduled Work Items for Jira: create recurring Jira work items on timezone-aware schedules, with templates and subtasks.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="logo.png" alt="Recurring &amp; Scheduled Work Items logo">Recurring &amp; Scheduled Work Items</a>
+    <nav>
+      <a href="index.html">Docs</a>
+      <a href="privacy.html">Privacy &amp; Security</a>
+      <a href="terms.html">Terms &amp; EULA</a>
+      <a href="support.html" class="active" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+<h1>Support</h1>
+<p class="meta"><strong>Recurring &amp; Scheduled Work Items for Jira</strong><br>Provider: Kirby Guidry<br>Support Email: <a href="mailto:kirby@nexttouch.net">kirby@nexttouch.net</a><br>Support Hours: Monday – Friday, 9:00 AM – 5:00 PM CST (UTC-6)</p>
+
+<h2>Contact Support</h2>
+<p>For questions, bug reports, security inquiries, or feature requests, email <a href="mailto:kirby@nexttouch.net?subject=Recurring%20%26%20Scheduled%20Work%20Items%20for%20Jira%20support">kirby@nexttouch.net</a>. We respond to support requests within <strong>two business days</strong>. Our support hours are Monday – Friday, 9:00 AM – 5:00 PM CST.</p>
+
+<h2>What to Include in a Support Request</h2>
+<ul>
+<li>Your Jira Cloud site URL (for example, <code>your-team.atlassian.net</code>)</li>
+<li>The project key and, if relevant, the affected work item keys</li>
+<li>The schedule's frequency, time, and timezone</li>
+<li>A brief description of the issue or question and steps to reproduce</li>
+<li>Any warning or error shown in the app's <strong>Run History</strong> tab</li>
+<li>Screenshots if reporting a visual or UI issue</li>
+</ul>
+<p class="note">Please remove confidential information from descriptions and screenshots. Never send passwords or API tokens. The vendor cannot see the data stored by the app on your site.</p>
+
+<h2>Common Questions</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Issue</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>A work item has not appeared at the exact scheduled time</td><td>The app checks for due schedules every hour and then creates work items in the background. See <a href="index.html#recurrence">Recurrence and timezones</a>, then click <strong>Refresh</strong> and check <strong>Run History</strong>.</td></tr>
+<tr><td>The next run time looks different from the time I entered</td><td>The preview shows the schedule's local timezone. The Schedules list shows the next run in UTC.</td></tr>
+<tr><td>No subtasks were created</td><td>Confirm subtasks are enabled in the project and that the schedule's option to create subtasks was selected. Check the run's warnings.</td></tr>
+<tr><td>A run failed</td><td>Check the error in <strong>Run History</strong>. Verify that the work type and field values exist in the target project and that the app can create work items there.</td></tr>
+<tr><td>A run was skipped</td><td>The schedule may be set to skip runs while the previous work item is still open, or to handle weekend dates.</td></tr>
+<tr><td>A schedule is marked license-paused</td><td>Renew the license through Atlassian, then click <strong>Resume</strong>. See <a href="index.html#licensing">Licensing</a>.</td></tr>
+</tbody></table></div>
+
+<h2>Billing</h2>
+<p>Trials, subscriptions, renewals, and invoices are managed by Atlassian through the Atlassian Marketplace.</p>
+
+<h2>Self-Service Resources</h2>
+<ul>
+<li><a href="index.html">Documentation &amp; User Guide</a></li>
+<li><a href="privacy.html">Privacy &amp; Security</a></li>
+<li><a href="terms.html">Terms of Service &amp; EULA</a></li>
+</ul>
+</main>
+<footer><div class="inner"><span>© 2026 Kirby Guidry</span><span><a href="index.html">Docs</a> · <a href="privacy.html">Privacy &amp; Security</a> · <a href="terms.html">Terms &amp; EULA</a> · <a href="support.html">Support</a></span></div></footer>
+</body>
+</html>

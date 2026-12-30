@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · Recurring &amp; Scheduled Work Items for Jira</title>
+<meta name="description" content="Recurring &amp; Scheduled Work Items for Jira: create recurring Jira work items on timezone-aware schedules, with templates and subtasks.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="logo.png" alt="Recurring &amp; Scheduled Work Items logo">Recurring &amp; Scheduled Work Items</a>
+    <nav>
+      <a href="index.html" class="active" aria-current="page">Docs</a>
+      <a href="privacy.html">Privacy &amp; Security</a>
+      <a href="terms.html">Terms &amp; EULA</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <img src="logo.png" alt="App logo">
+  <div>
+    <h1>Recurring &amp; Scheduled Work Items for Jira</h1>
+    <p class="tagline">Create recurring Jira work items on timezone-aware schedules, with templates and subtasks.</p>
+    <div class="badges"><span class="badge">Jira Cloud</span><span class="badge">Timezone-aware</span><span class="badge">Subtask templates</span><span class="badge">Runs on Atlassian eligible</span></div>
+  </div>
+</section>
+
+<h2>Overview</h2>
+<p>Recurring &amp; Scheduled Work Items for Jira creates work items on recurring schedules and shows your schedules and their run history in one place. It runs entirely on Atlassian Forge. It does not use Jira Automation rules, so it consumes no Jira Automation steps.</p>
+<nav class="toc" aria-label="On this page">
+<a href="#getting-started">Getting started</a>
+<a href="#schedules">Creating schedules</a>
+<a href="#recurrence">Recurrence &amp; timezones</a>
+<a href="#templates">Template variables</a>
+<a href="#subtasks">Subtasks</a>
+<a href="#options">Skipping &amp; missed runs</a>
+<a href="#manage">Managing schedules</a>
+<a href="#run-now">Run Now</a>
+<a href="#issue-panel">Issue panel</a>
+<a href="#history">Run history &amp; CSV</a>
+<a href="#licensing">Licensing</a>
+<a href="#limitations">Limitations</a>
+</nav>
+
+<h2 id="getting-started">Getting started</h2>
+<p>A Jira administrator installs the app from the Atlassian Marketplace. The app adds three places to Jira Cloud:</p>
+<div class="cards">
+  <div class="card"><h3>Jira administration</h3><p><strong>Recurring &amp; Scheduled Work Items</strong> shows schedules and recent runs for every project on the site. Choose the target project when creating a schedule.</p></div>
+  <div class="card"><h3>Project settings</h3><p><strong>Recurring Work Items</strong> shows schedules and recent runs for the current project. New schedules here are created in that project.</p></div>
+  <div class="card"><h3>Work item</h3><p>The <strong>Recurring Schedule</strong> panel turns an existing work item into a recurring schedule in the same project.</p></div>
+</div>
+<p>The administration and project settings pages each have three tabs: <strong>Schedules</strong>, <strong>New Schedule</strong>, and <strong>Run History</strong>.</p>
+
+<h2 id="schedules">Creating a schedule</h2>
+<ol>
+  <li>Open the <strong>New Schedule</strong> tab.</li>
+  <li>Under <strong>1. Work Item Template</strong>, enter a <strong>Schedule Name</strong>. If you leave it blank, the work item summary is used.</li>
+  <li>On the administration page, choose the <strong>Target Project</strong>. The project list shows up to 100 projects visible to you.</li>
+  <li>Choose the <strong>Work Type</strong> and enter the <strong>Summary</strong> (required).</li>
+  <li>Optionally enter a plain-text <strong>Description</strong>. The app saves each line as a paragraph in Jira.</li>
+  <li>Optionally set a <strong>Priority</strong> (enter the priority name, such as <code>Medium</code>) and comma-separated <strong>Labels</strong>. Spaces within a label are replaced with hyphens.</li>
+  <li>Optionally set a <strong>Due Date Offset (days)</strong>. The due date is counted from the scheduled date in the schedule's timezone. Enter <code>0</code> to make the work item due that day. Select <strong>Count due-date offset in business days (Mon-Fri)</strong> to count only weekdays.</li>
+  <li>Add any <a href="#subtasks">subtasks</a>.</li>
+  <li>Under <strong>2. Recurrence &amp; Timezone</strong>, <a href="#recurrence">set the recurrence</a>.</li>
+  <li>Click <strong>Preview Next 5 Runs</strong> to check upcoming times. The preview creates nothing.</li>
+  <li>Click <strong>Create Schedule</strong>.</li>
+</ol>
+
+<h2 id="recurrence">Recurrence and timezones</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Frequency</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><td><strong>Daily</strong></td><td>Runs every day, starting on the start date.</td></tr>
+<tr><td><strong>Weekly (pick weekdays)</strong></td><td>Runs on one or more selected days of the week. Monday is selected by default.</td></tr>
+<tr><td><strong>Monthly</strong></td><td>Runs on a day of the month or on an nth weekday.</td></tr>
+<tr><td><strong>Quarterly</strong></td><td>Runs every three months, counted from the month of the start date.</td></tr>
+<tr><td><strong>Yearly</strong></td><td>Runs every 12 months, in the month of the start date.</td></tr>
+<tr><td><strong>Custom (every N days)</strong></td><td>Runs every N days from the start date, using <strong>Every N units</strong>.</td></tr>
+<tr><td><strong>Custom (every N weeks)</strong></td><td>Runs on the selected weekdays every N weeks.</td></tr>
+</tbody></table></div>
+
+<h3>Intervals</h3>
+<p><strong>Every N units</strong> defaults to 1 and accepts values from 1 to 365. It applies to every frequency: for example, 2 with Monthly means every two months. Weekly intervals are counted in weeks that run from Sunday to Saturday.</p>
+
+<h3>Month patterns</h3>
+<ul>
+<li><strong>Day of month (clamps 31st safely):</strong> choose a day from 1 to 31. If a month is shorter, the run falls on that month's last day. A schedule for the 31st runs on February 28 (or 29 in a leap year), then on March 31.</li>
+<li><strong>Nth weekday of month:</strong> choose the 1st, 2nd, 3rd, 4th, or last occurrence of a weekday, such as the first Tuesday or the last Friday.</li>
+</ul>
+
+<h3>Start, time, timezone, and end</h3>
+<ul>
+<li><strong>Start Date:</strong> enter <code>YYYY-MM-DD</code>. No run is scheduled before this date. Saving a schedule with a past start date does not create work items for past dates.</li>
+<li><strong>Time of Day:</strong> enter a 24-hour time, <code>HH:mm</code>. The default is <code>09:00</code>.</li>
+<li><strong>IANA Timezone:</strong> choose a timezone such as <code>America/Chicago</code>, <code>Europe/London</code>, or <code>UTC</code>. The default is the timezone in your Jira profile, or <code>UTC</code> if that cannot be read. The schedule builder lists common timezones plus your current default; the <a href="#issue-panel">issue panel</a> accepts any valid IANA timezone.</li>
+<li><strong>End Date (optional):</strong> the last local date on which the schedule may run.</li>
+<li><strong>Max Occurrences (optional):</strong> the maximum number of parent work items the schedule creates, including those created with Run Now.</li>
+</ul>
+
+<h3>Daylight saving time</h3>
+<p>Schedules keep the same local time when daylight saving time starts or ends. If the chosen local time does not exist because clocks move forward, the run moves forward by the length of the gap (for example, 02:30 becomes 03:30). If a local time occurs twice because clocks move back, the app uses the first occurrence.</p>
+
+<h3>Business-day policy</h3>
+<ul>
+<li><strong>Run on exact date (including weekends)</strong> — default.</li>
+<li><strong>Skip weekend runs</strong></li>
+<li><strong>Move weekend runs to next business day (Monday)</strong></li>
+<li><strong>Move weekend runs to previous business day (Friday)</strong></li>
+</ul>
+<p>Business days are Monday through Friday. The app does not account for public holidays.</p>
+
+<div class="note"><strong>When work items appear:</strong> the app checks for due schedules once every hour and creates work items in the background. A work item is created at the first hourly check at or after its scheduled time, so it may appear up to about an hour after that time, plus any background processing delay. The preview shows planned times in the schedule's local timezone. The Schedules list and issue panel show the next run in <strong>UTC</strong>.</div>
+
+<h2 id="templates">Template variables</h2>
+<p>Use these variables in the work item summary, description, and subtask summaries. Values come from the scheduled date in the schedule's timezone, after any weekend adjustment. For Run Now, they use the time of the manual run.</p>
+<p>Example values below are for <strong>Tuesday, April 6, 2027</strong>, the third work item created by a schedule.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Variable</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>{{date}}</code></td><td>Date as YYYY-MM-DD</td><td>2027-04-06</td></tr>
+<tr><td><code>{{month}}</code></td><td>English month name</td><td>April</td></tr>
+<tr><td><code>{{monthNum}}</code></td><td>Two-digit month</td><td>04</td></tr>
+<tr><td><code>{{year}}</code></td><td>Year</td><td>2027</td></tr>
+<tr><td><code>{{quarter}}</code></td><td>Calendar quarter</td><td>Q2</td></tr>
+<tr><td><code>{{isoWeek}}</code></td><td>ISO week number</td><td>W14</td></tr>
+<tr><td><code>{{occurrence}}</code></td><td>Number of the work item created by this schedule</td><td>3</td></tr>
+<tr><td><code>{{dayOfWeek}}</code></td><td>English day of the week</td><td>Tuesday</td></tr>
+</tbody></table></div>
+<pre><code>Access Review — {{month}} {{year}} (#{{occurrence}})
+→ Access Review — April 2027 (#3)</code></pre>
+<p>Variables are case-sensitive. Unknown variables are left in the text unchanged.</p>
+
+<h2 id="subtasks">Subtasks</h2>
+<p>Enter one subtask summary per line under <strong>Subtask Templates</strong>, and leave <strong>Create configured subtasks automatically</strong> selected. Each run creates the parent work item first, then creates each subtask under it, using the project's subtask work type.</p>
+<ul>
+<li>If the project has no subtask work type, the parent is still created and the run records a warning.</li>
+<li>If an individual subtask fails, the parent and any other subtasks remain. The failure is listed as a warning in Run History.</li>
+<li>Clear the checkbox to create only the parent work item.</li>
+</ul>
+
+<h2 id="options">Skipping and missed runs</h2>
+<ul>
+<li><strong>Skip next run if previous created work item is still open:</strong> when selected, a scheduled run is recorded as <strong>skipped</strong> if the last work item created by the schedule is not in a <em>Done</em> status category. If that earlier work item was deleted or cannot be read, the new run proceeds. This option applies only to scheduled runs.</li>
+<li><strong>Create once if missed (recommended):</strong> if one or more runs were missed, the app creates a single work item and moves to the next future run.</li>
+<li><strong>Skip missed runs older than 2 hours:</strong> if the scheduled time is more than two hours past when the app checks, the app creates nothing and moves to the next future run. A run skipped this way is not added to Run History.</li>
+</ul>
+<p>The app records each scheduled occurrence before creating its work item. If the same occurrence is delivered again, the app does not process it a second time.</p>
+
+<h2 id="manage">Managing schedules</h2>
+<p>The <strong>Schedules</strong> tab lists each schedule's name, project, status, cadence and timezone, next run (UTC), number of created work items, and last result. Click <strong>Refresh</strong> to load the latest data.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>active</strong></td><td>The schedule runs when its next time arrives.</td></tr>
+<tr><td><strong>paused</strong></td><td>You paused the schedule.</td></tr>
+<tr><td><strong>license-paused</strong></td><td>A run found no active license in production.</td></tr>
+<tr><td><strong>error</strong></td><td>Three consecutive runs failed.</td></tr>
+<tr><td><strong>completed</strong></td><td>No further runs remain.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Pause</strong> stops scheduled runs and keeps the schedule.</li>
+<li><strong>Resume</strong> reactivates a paused schedule, a license-paused schedule, or a schedule in error. It calculates the next run from the current time and does not create work items for the paused period.</li>
+<li><strong>Delete</strong> removes the schedule immediately; the app does not ask for confirmation. Work items already created in Jira remain. Use Pause instead if you may need the schedule again.</li>
+</ul>
+<p>If a run fails, the error is recorded and the schedule moves on to its next scheduled time. After three consecutive failures, the schedule stops with status <strong>error</strong>. Check Run History, fix the cause in Jira, and click <strong>Resume</strong>.</p>
+<p>To change a saved schedule in the current version, create a new schedule with the changes and then pause or delete the old one.</p>
+
+<h2 id="run-now">Run Now</h2>
+<p><strong>Run Now</strong>, available in the Schedules list and the issue panel, immediately creates a work item and its subtasks from the schedule.</p>
+<ul>
+<li>Every click creates a new, separate work item.</li>
+<li>The next scheduled time does not change.</li>
+<li>The created work item counts toward <strong>Max Occurrences</strong> for future scheduled runs.</li>
+<li>Run Now does not skip when the previous work item is still open, and it can also be used on a paused schedule.</li>
+<li>Run Now requires an active license in production.</li>
+</ul>
+
+<h2 id="issue-panel">Make an existing work item recur</h2>
+<ol>
+  <li>Open the work item in Jira and find the <strong>Recurring Schedule</strong> panel.</li>
+  <li>Under <strong>Make this work item recur</strong>, choose <strong>Daily</strong>, <strong>Weekly</strong>, <strong>Monthly</strong>, <strong>Quarterly</strong>, or <strong>Yearly</strong>.</li>
+  <li>Set the time and timezone. Weekly schedules use the weekday of the start date; monthly, quarterly, and yearly schedules use the start date's day of the month. The start date is the current date in UTC.</li>
+  <li>Choose whether to <strong>Copy subtasks</strong> and whether to <strong>Skip if previous occurrence is still open</strong>.</li>
+  <li>Click <strong>Create Recurring Schedule</strong>.</li>
+</ol>
+<p>New work items are created in the same project with the same work type. Their summary is the original summary followed by the date, for example <code>Review backups (2027-04-06)</code>. The original description is copied as plain text. Priority, labels, assignee, reporter, and components are carried over, and subtasks are copied with their summary and priority. If the reporter is rejected by Jira, the app retries once without the reporter and records a warning.</p>
+<p>If the original work item had no description, a later description added to it can be used, with its formatting preserved. Other saved values stay as they were when the schedule was created. If the original work item cannot be read during a run, the app uses the saved template and records a warning.</p>
+<p>The original work item is not changed. Attachments, comments, links, and custom fields are not copied.</p>
+<p>Once a work item has a linked schedule, its panel shows <strong>Linked Recurring Schedules</strong> with status, cadence, next run in UTC, created count, and <strong>Run Now</strong>. The panel appears on the original work item, not on the work items the schedule creates.</p>
+
+<h2 id="history">Run history and CSV export</h2>
+<p>The <strong>Run History</strong> tab shows the finished time (UTC), schedule, project, trigger (<strong>scheduled</strong> or <strong>manual</strong>), status, created work item, subtasks, and details, warnings, or errors. Each recorded run is <strong>created</strong>, <strong>skipped</strong>, or <strong>failed</strong>. A created run can still contain warnings, for example about a failed subtask.</p>
+<p>The app keeps the latest 50 runs per schedule by default, and a site-wide list of the 100 most recent runs. The Run History tab and CSV export use that site-wide list, filtered to the current project on the project settings page.</p>
+<p>To export:</p>
+<ol>
+<li>Open <strong>Run History</strong> and click <strong>Generate CSV Export</strong>.</li>
+<li>Copy the text shown in the CSV box into a text file and save it with the suggested filename, such as <code>recurring-runs-all-2027-04-06.csv</code>.</li>
+</ol>
+<p>The export is RFC-4180 CSV with these columns: <code>RunId</code>, <code>ScheduleId</code>, <code>ScheduleName</code>, <code>ProjectKey</code>, <code>Trigger</code>, <code>ScheduledFor</code>, <code>StartedAt</code>, <code>FinishedAt</code>, <code>Status</code>, <code>CreatedIssueKey</code>, <code>SubtasksCreated</code>, <code>Warnings</code>, and <code>Error</code>. Timestamps are in UTC. Values that begin with a spreadsheet formula character are prefixed with an apostrophe so spreadsheet apps treat them as text.</p>
+
+<h2 id="licensing">Licensing</h2>
+<p>Recurring &amp; Scheduled Work Items for Jira is <strong>Paid via Atlassian</strong>. Start a trial, subscribe, or renew through the Atlassian Marketplace or your Atlassian administration, where current pricing is shown.</p>
+<p>In production, an active license or trial is required to create schedules, resume schedules, and create work items, both on schedule and with Run Now.</p>
+<p>If the license is no longer active:</p>
+<ul>
+<li>The app displays a license notice.</li>
+<li>When an active schedule next tries to run, it is marked <strong>license-paused</strong> and creates no work item.</li>
+<li>Existing schedules, run history, and Jira work items are preserved. You can still view schedules and history, generate the CSV export, pause schedules, and delete schedules.</li>
+</ul>
+<p>After the license becomes active again, click <strong>Resume</strong> on each schedule marked <strong>license-paused</strong>. These schedules do not resume automatically.</p>
+
+<h2 id="limitations">Current limitations</h2>
+<ul>
+<li>No holiday calendars; business days are Monday through Friday.</li>
+<li>New schedules created on the administration and project settings pages do not set an assignee or components. Schedules created from an existing work item carry over that work item's assignee, reporter, and components.</li>
+<li>The app does not import existing schedules from Jira Automation or from other apps.</li>
+</ul>
+<p>Need help? Visit <a href="support.html">Support</a>. See also <a href="privacy.html">Privacy &amp; Security</a> and <a href="terms.html">Terms &amp; EULA</a>.</p>
+</main>
+<footer><div class="inner"><span>© 2026 Kirby Guidry</span><span><a href="index.html">Docs</a> · <a href="privacy.html">Privacy &amp; Security</a> · <a href="terms.html">Terms &amp; EULA</a> · <a href="support.html">Support</a></span></div></footer>
+</body>
+</html>
