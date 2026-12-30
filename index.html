@@ -54,7 +54,14 @@
   <div class="card"><h3>Project settings</h3><p><strong>Recurring Work Items</strong> shows schedules and recent runs for the current project. New schedules here are created in that project.</p></div>
   <div class="card"><h3>Work item</h3><p>The <strong>Recurring Schedule</strong> panel turns an existing work item into a recurring schedule in the same project.</p></div>
 </div>
-<p>The administration and project settings pages each have three tabs: <strong>Schedules</strong>, <strong>New Schedule</strong>, and <strong>Run History</strong>.</p>
+<p>The administration and project settings pages each have three tabs: <strong>Schedules</strong>, <strong>New Schedule</strong> (shown as <strong>Edit Schedule</strong> while editing), and <strong>Run History</strong>.</p>
+<h3 id="access">Who can manage schedules</h3>
+<ul>
+<li>The global administration page requires the Jira <strong>Administer Jira</strong> permission.</li>
+<li>In project settings and the work item panel, only Jira administrators and administrators of that project (<strong>Administer Projects</strong>) can create, edit, pause, resume, delete, or run schedules.</li>
+<li>Other users who can view a work item and browse its project can see a read-only summary of the schedules linked to that work item.</li>
+<li>The app checks these permissions with Jira on every request. If you do not have permission, the app shows an <strong>Access restricted</strong> message.</li>
+</ul>
 
 <h2 id="schedules">Creating a schedule</h2>
 <ol>
@@ -158,7 +165,7 @@
 <tbody>
 <tr><td><strong>active</strong></td><td>The schedule runs when its next time arrives.</td></tr>
 <tr><td><strong>paused</strong></td><td>You paused the schedule.</td></tr>
-<tr><td><strong>license-paused</strong></td><td>A run found no active license in production.</td></tr>
+<tr><td><strong>license-paused</strong></td><td>The hourly check or a run found no active license in production.</td></tr>
 <tr><td><strong>error</strong></td><td>Three consecutive runs failed.</td></tr>
 <tr><td><strong>completed</strong></td><td>No further runs remain.</td></tr>
 </tbody></table></div>
@@ -168,7 +175,14 @@
 <li><strong>Delete</strong> removes the schedule immediately; the app does not ask for confirmation. Work items already created in Jira remain. Use Pause instead if you may need the schedule again.</li>
 </ul>
 <p>If a run fails, the error is recorded and the schedule moves on to its next scheduled time. After three consecutive failures, the schedule stops with status <strong>error</strong>. Check Run History, fix the cause in Jira, and click <strong>Resume</strong>.</p>
-<p>To change a saved schedule in the current version, create a new schedule with the changes and then pause or delete the old one.</p>
+<h3>Edit a schedule</h3>
+<p>On the administration page or the project settings page, click <strong>Edit</strong> next to a schedule. Change the template, field mappings, subtasks, recurrence, or end conditions, then click <strong>Save Changes</strong>.</p>
+<ul>
+<li>The app recalculates the next run in the schedule's selected timezone.</li>
+<li>The schedule keeps its project, occurrence count, run history, and duplicate-prevention records. Changes apply to future work items only.</li>
+<li>A paused schedule remains paused after editing.</li>
+<li>If the schedule was created from an existing work item, future runs after the first edit use exactly the saved values and no longer fill empty fields from the original work item. The schedule remains linked to that work item.</li>
+</ul>
 
 <h2 id="run-now">Run Now</h2>
 <p><strong>Run Now</strong>, available in the Schedules list and the issue panel, immediately creates a work item and its subtasks from the schedule.</p>
@@ -209,15 +223,14 @@
 <p>If the license is no longer active:</p>
 <ul>
 <li>The app displays a license notice.</li>
-<li>When an active schedule next tries to run, it is marked <strong>license-paused</strong> and creates no work item.</li>
+<li>The next hourly check marks all active schedules <strong>license-paused</strong> and queues no runs. The background worker checks the license again before creating a work item. If the license is inactive or cannot be verified in production, no work item is created.</li>
 <li>Existing schedules, run history, and Jira work items are preserved. You can still view schedules and history, generate the CSV export, pause schedules, and delete schedules.</li>
 </ul>
-<p>After the license becomes active again, click <strong>Resume</strong> on each schedule marked <strong>license-paused</strong>. These schedules do not resume automatically.</p>
+<p>After the license becomes active again, the next hourly check automatically reactivates schedules marked <strong>license-paused</strong>, starting with their next future occurrence. You can also click <strong>Resume</strong>. Schedules that you paused manually remain paused.</p>
 
 <h2 id="limitations">Current limitations</h2>
 <ul>
 <li>No holiday calendars; business days are Monday through Friday.</li>
-<li>New schedules created on the administration and project settings pages do not set an assignee or components. Schedules created from an existing work item carry over that work item's assignee, reporter, and components.</li>
 <li>The app does not import existing schedules from Jira Automation or from other apps.</li>
 </ul>
 <p>Need help? Visit <a href="support.html">Support</a>. See also <a href="privacy.html">Privacy &amp; Security</a> and <a href="terms.html">Terms &amp; EULA</a>.</p>
